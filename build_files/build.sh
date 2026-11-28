@@ -127,6 +127,7 @@ dnf5 install --assumeyes --skip-unavailable \
 	skanpage \
 	speech-dispatcher \
 	sqlitebrowser \
+	starship \
 	steam \
 	tailscale \
 	tealdeer \

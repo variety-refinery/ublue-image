@@ -1,0 +1,2 @@
+#!/usr/bin/env fish
+echo "pause" | ncat localhost 6600

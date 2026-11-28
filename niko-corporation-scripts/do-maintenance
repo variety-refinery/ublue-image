@@ -1,0 +1,17 @@
+#!/usr/bin/env fish
+while ! ping -c 4 eff.org
+	sleep 1s
+end
+
+if test (date --iso-8601) != (cat ~/.config/do-maintenance.txt)
+	konsole -e "systemd-inhibit topgrade --yes=flatpak"
+else
+	echo "nothing to do :3"
+
+	for i in (seq 10)
+		echo -ne "\r\e[2Kexiting in" (math 10 - $i + 1) "second(s)"
+		sleep 1s
+	end
+
+	echo -e "\r\e[2Kbye!"
+end
