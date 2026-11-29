@@ -1,7 +1,7 @@
 #!/usr/bin/env fish
 if test (date +%A) = "Friday" || test (date +%A) = "Saturday" || test (date +%A) = "Sunday"
 	fans 100
-	konsole -e "systemd-inhibit ~/.local/bin/xmrig/xmrig"
+	konsole -e "fish -c 'systemd-inhibit ~/.local/bin/xmrig/xmrig'"
 else
-	konsole -e "~/.local/bin/xmrig/xmrig --threads=6"
+	konsole -e "fish -c '~/.local/bin/xmrig/xmrig --threads=6'"
 end
