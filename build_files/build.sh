@@ -53,6 +53,7 @@ dnf5 install --assumeyes --skip-unavailable \
 	eza \
 	fastfetch \
 	fd-find \
+	fedora-remix-logos \
 	fish \
 	flac \
 	flatpak-builder \
