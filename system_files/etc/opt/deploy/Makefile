@@ -104,7 +104,7 @@ $(FLATPAK)/org.blender.Blender: $(FLATPAK_BINARY)
 	flatpak --user install org.blender.Blender
 
 $(FLATPAK)/org.chromium.Chromium: $(FLATPAK_BINARY)
-	flatpak --user install org.chromium.Chrominum
+	flatpak --user install org.chromium.Chromium
 
 $(FLATPAK)/org.fontforge.FontForge: $(FLATPAK_BINARY)
 	flatpak --user install org.fontforge.FontForge
