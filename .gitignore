@@ -2,4 +2,5 @@ cosign.key
 _build_*
 output
 _build-*/**
-.idea
+*_chunkah_*
+*_rpm-ostree_*
