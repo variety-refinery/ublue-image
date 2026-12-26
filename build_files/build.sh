@@ -2,37 +2,32 @@
 
 set -ouex pipefail
 
+# Copy the contents of system_files/ of the git repo to /
+cp -avf "/ctx/system_files"/. /
+
 ### Install packages
 
 # Packages can be installed from any enabled yum repo on the image.
 # RPMfusion repos are available by default in ublue main images
 # List of rpmfusion packages can be found here:
-# https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/39/x86_64/repoview/index.html&protocol=https&redirect=1
+# https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 
 # repos and packages
-sudo dnf config-manager addrepo --from-repofile=https://pkgs.tailscale.com/stable/fedora/tailscale.repo
-curl --location --output /etc/yum.repos.d/scrcpy.repo "https://copr.fedorainfracloud.org/coprs/zeno/scrcpy/repo/fedora-$(rpm -E %fedora)/zeno-scrcpy-fedora-$(rpm -E %fedora).repo"
-curl --location --output /tmp/opensnitch.rpm https://github.com/evilsocket/opensnitch/releases/download/v1.8.0/opensnitch-1.8.0-1.x86_64.rpm
-curl --location --output /tmp/opensnitch-ui.rpm https://github.com/evilsocket/opensnitch/releases/download/v1.8.0/opensnitch-ui-1.8.0-1.noarch.rpm
-curl --location --output /tmp/otd.rpm https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8/opentabletdriver-0.6.8-1.x86_64.rpm
+dnf5 config-manager addrepo --from-repofile=https://pkgs.tailscale.com/stable/fedora/tailscale.repo
+dnf5 --assumeyes copr enable zeno/scrcpy
 
-# remove unused packages
-dnf5 remove --assumeyes tuned tuned-ppd firefox
+OPENSNITCH_VERSION=1.8.0
+OPENTABLETDRIVER_VERSION=0.6.8
 
-# HACK: for some reason opensnitch tries to enable itself after installing it,
-# but systemd in unavailable in a container, so we need to skip its scripts
-# HACK: apparently opentabletdriver tries unload and load modules, which is not
-# possible in this environment
-dnf5 install --assumeyes --setopt=tsflags=noscripts \
-  	/tmp/opensnitch.rpm \
-	/tmp/otd.rpm
+# HACK: opensnitch tries to enable itself in its postrun script, but this is
+# impossible in a container since systmed is unavailable
+dnf5 install --assumeyes --ssetopt=tsflags=noscripts \
+  https://github.com/evilsocket/opensnitch/releases/download/v${OPENSNITCH_VERSION}/opensnitch-${OPENSNITCH_VERSION}-1.x86_64.rpm \
+  https://github.com/evilsocket/opensnitch/releases/download/v${OPENSNITCH_VERSION}/opensnitch-ui-${OPENSNITCH_VERSION}-1.x86_64.rpm \
+  https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v${OPENTABLETDRIVER_VERSION}/opentabletdriver-${OPENTABLETDRIVER_VERSION}-1.x86_64.rpm
 
-cp /ctx/*.rules /etc/udev/rules.d
-
-# packages
+# this installs a package from fedora repos
 dnf5 install --assumeyes --skip-unavailable \
-	/ctx/*.rpm \
-	/tmp/opensnitch-ui.rpm \
 	SDL2-devel \
 	SDL3-devel \
 	adw-gtk3-theme \
@@ -49,8 +44,6 @@ dnf5 install --assumeyes --skip-unavailable \
 	cmake \
 	cryfs \
 	distrobox \
-	dotnet-runtime-9.0 \
-	dotnet-sdk-9.0 \
 	du-dust \
 	duperemove \
 	easyeffects \
@@ -140,31 +133,12 @@ dnf5 install --assumeyes --skip-unavailable \
 	tmux \
 	trash-cli \
 	unifont-fonts \
-	wabt \
 	wine \
 	winetricks \
 	xdotool \
 	ydotool \
 	yq \
 	yt-dlp
-
-# tweaks
-cat << EOF > /etc/modprobe.d/v4l2loopback.conf
-options v4l2loopback video_nr=8 exclusive_caps=1
-EOF
-
-cat << EOF > /etc/tlp.d/00-autosuspend.conf
-USB_DENYLIST="04e8:6860"
-EOF
-
-cat << EOF > /etc/sysctl.d/99-sysrq.conf
-kernel.sysrq = 244
-EOF
-
-cat << EOF > /etc/sysctl.d/99-huge-pages.conf
-vm.nr_hugepages=3072
-EOF
-
 
 # Use a COPR Example:
 #
@@ -178,8 +152,8 @@ EOF
 systemctl enable podman.socket
 systemctl enable tailscaled.service
 systemctl enable opensnitch.service
-systemctl enable tlp.service
 systemctl enable ydotool.service
+systemctl enable tlp.service
 systemctl enable tlp-pd.service
 
 systemctl mask systemd-rfkill.service systemd-rfkill.socket
