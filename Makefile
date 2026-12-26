@@ -149,4 +149,4 @@ $(FLATPAK)/us.zoom.Zoom: $(FLATPAK_BINARY)
 	flatpak --user install us.zoom.Zoom
 
 /home/niko/.gitconfig: niko-corporation-scripts/gitconfig
-	$(INSTALL_CONFIG) niko-corporation/scripts/gitconfig ~/.gitconfig
+	$(INSTALL_CONFIG) niko-corporation-scripts/gitconfig ~/.gitconfig
