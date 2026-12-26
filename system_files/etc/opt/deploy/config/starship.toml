@@ -1,0 +1,54 @@
+add_newline = false
+command_timeout = 5500
+format = """
+$container\
+$sudo\
+[](#11111b)\
+$cmd_duration\
+$username\
+$hostname\
+[](#11111b) \
+[](#11111b)\
+$directory\
+[](#11111b) \
+$character\
+"""
+
+[directory]
+style = "bg:#11111b fg:#901b55"
+read_only_style = "bg:#11111b fg:#f38ba8"
+read_only = " 󰌾 "
+truncation_symbol = "…/"
+format = "[$before_root_path$path]($style)[$read_only]($read_only_style)"
+
+[character]
+success_symbol = "[\\$](bold #a6e3a1)"
+error_symbol = "[\\$](bold #f38ba8)"
+
+[username]
+style_user = "bold bg:#11111b fg:#901b55"
+format = "[$user]($style)"
+disabled = false
+show_always = true
+
+[hostname]
+style = "bg:#11111b fg:#89b4fa"
+ssh_only = false
+disabled = false
+format = "[@](bg:#11111b fg:#901b55)[$hostname]($style)"
+
+[cmd_duration]
+min_time = 500
+show_milliseconds = true
+style = "bold bg:#11111b fg:#fab387"
+format = "[$duration ]($style)"
+
+[sudo]
+style = "bold bg:#f9e2af fg:#11111b"
+symbol = "󰌿"
+disabled = false
+format = "[](#f9e2af)[$symbol]($style)[](#f9e2af) "
+
+[container]
+style = "bg:#11111b"
+format = "[](#11111b)[$name]($style)[](#11111b) "

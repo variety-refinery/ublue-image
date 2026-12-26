@@ -1,3 +1,5 @@
+.idea
+
 cosign.key
 _build_*
 output

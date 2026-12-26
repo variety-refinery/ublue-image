@@ -102,6 +102,8 @@ dnf5 install --assumeyes --skip-unavailable \
 	pkgconf \
 	plasma-sdk \
 	pnpm \
+	podman-compose \
+	podman-docker \
 	postgresql \
 	postgresql-contrib \
 	postgresql-server \
