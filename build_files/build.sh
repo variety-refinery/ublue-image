@@ -25,6 +25,9 @@ dnf5 install --assumeyes --setopt=tsflags=noscripts \
   https://github.com/evilsocket/opensnitch/releases/download/v${OPENSNITCH_VERSION}/opensnitch-ui-${OPENSNITCH_VERSION}-1.noarch.rpm \
   https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v${OPENTABLETDRIVER_VERSION}/opentabletdriver-${OPENTABLETDRIVER_VERSION}-1.x86_64.rpm
 
+# remove unused stuff
+dnf5 remove --assumeyes tuned tuned-ppd firefox
+
 # this installs a package from fedora repos
 dnf5 install --assumeyes --skip-unavailable \
 	SDL2-devel \
