@@ -26,7 +26,7 @@ dnf5 install --assumeyes --setopt=tsflags=noscripts \
   https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v${OPENTABLETDRIVER_VERSION}/opentabletdriver-${OPENTABLETDRIVER_VERSION}-1.x86_64.rpm
 
 # remove unused stuff
-dnf5 remove --assumeyes tuned tuned-ppd firefox
+dnf5 remove --assumeyes tuned tuned-ppd firefox generic-logos
 
 # this installs a package from fedora repos
 dnf5 install --assumeyes --skip-unavailable \
