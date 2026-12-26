@@ -22,7 +22,7 @@ OPENTABLETDRIVER_VERSION=0.6.8
 # impossible in a container since systmed is unavailable
 dnf5 install --assumeyes --setopt=tsflags=noscripts \
   https://github.com/evilsocket/opensnitch/releases/download/v${OPENSNITCH_VERSION}/opensnitch-${OPENSNITCH_VERSION}-1.x86_64.rpm \
-  https://github.com/evilsocket/opensnitch/releases/download/v${OPENSNITCH_VERSION}/opensnitch-ui-${OPENSNITCH_VERSION}-1.x86_64.rpm \
+  https://github.com/evilsocket/opensnitch/releases/download/v${OPENSNITCH_VERSION}/opensnitch-ui-${OPENSNITCH_VERSION}-1.noarch.rpm \
   https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v${OPENTABLETDRIVER_VERSION}/opentabletdriver-${OPENTABLETDRIVER_VERSION}-1.x86_64.rpm
 
 # this installs a package from fedora repos
