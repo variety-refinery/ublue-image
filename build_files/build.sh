@@ -14,7 +14,6 @@ cp -avf "/ctx/system_files"/. /
 
 # repos and packages
 dnf5 config-manager addrepo --from-repofile=https://pkgs.tailscale.com/stable/fedora/tailscale.repo
-dnf5 --assumeyes copr enable zeno/scrcpy
 
 OPENSNITCH_VERSION=1.8.0
 OPENTABLETDRIVER_VERSION=0.6.8
