@@ -47,6 +47,8 @@ dnf5 install --assumeyes --skip-unavailable \
 	cmake \
 	cryfs \
 	distrobox \
+	docker-cli \
+	docker-compose \
 	du-dust \
 	duperemove \
 	easyeffects \
@@ -103,8 +105,6 @@ dnf5 install --assumeyes --skip-unavailable \
 	pkgconf \
 	plasma-sdk \
 	pnpm \
-	podman-compose \
-	podman-docker \
 	postgresql \
 	postgresql-contrib \
 	postgresql-server \
@@ -161,5 +161,6 @@ systemctl enable opensnitch.service
 systemctl enable ydotool.service
 systemctl enable tlp.service
 systemctl enable tlp-pd.service
+systemctl enable docker.service
 
 systemctl mask systemd-rfkill.service systemd-rfkill.socket
