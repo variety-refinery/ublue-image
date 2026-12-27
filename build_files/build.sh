@@ -43,6 +43,7 @@ dnf5 install --assumeyes --skip-unavailable \
 	btop \
 	chafa \
 	clang \
+	cloudflared \
 	cmake \
 	cryfs \
 	distrobox \
