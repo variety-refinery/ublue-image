@@ -12,7 +12,7 @@ if test "$(hostname)" = "worldmachine"
 			borg --progress --iec compact external@tower:backups/Backups
 			or exit 1
 		case 3
-			borg --progress --iec --verify-data external@tower:backups/Backups
+			borg --progress --iec check --verify-data external@tower:backups/Backups
 			or exit 1
 		case 4
 			borg --progress --iec create --list --stats --exclude=/home/external root@tower:/home/external/server::tower-(date --iso-8601=seconds) /home
@@ -24,7 +24,7 @@ if test "$(hostname)" = "worldmachine"
 			borg --progress --iec compact external@tower:server
 			or exit 1
 		case 7
-			borg --progress --iec --verify-data external@tower:server
+			borg --progress --iec check --verify-data external@tower:server
 			or exit 1
 	end
 else
