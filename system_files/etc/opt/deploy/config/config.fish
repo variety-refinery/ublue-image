@@ -9,6 +9,8 @@ if status is-interactive
   eval (typst completions fish)
   eval (tailscale completion fish)
 
+  starship init fish | source
+
   if test "$PWD" = "/var/home/$USER"
     cd
   end
