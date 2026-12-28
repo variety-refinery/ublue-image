@@ -92,9 +92,17 @@ tmux_session_mode = "attach_if_not_in_session"
 # Custom commands
 [commands]
 "list flatpaks" = "flatpak --user list '--columns=name:f,application:f' > ~/Documents/flatpaks.txt"
-"backup" = "borg --progress --iec create --list --stats --exclude-from=/home/niko/Documents/backup_exclusions.txt backups@tower:Backups::worldmachine-(date --iso-8601=seconds) /home/niko"
-"prune backups" = "borg --progress --iec prune backups@tower:Backups --list --keep-within=14d --keep-weekly=4 --keep-monthly=6 --keep-yearly=2"
-"compress backups" = "borg --progress --iec compact backups@tower:Backups"
+
+"create local backup" = "/opt/make-backup.fish 0"
+"prune local backup" = "/opt/make-backup.fish 1"
+"compact local backup" = "/opt/make-backup.fish 2"
+"verify local backup" = "/opt/make-backup.fish 3"
+
+"create server backup" = "/opt/make-backup.fish 4"
+"prune server backup" = "/opt/make-backup.fish 5"
+"compact server backup" = "/opt/make-backup.fish 6"
+"verify server backup" = "/opt/make-backup.fish 7"
+
 "update system" = "sudo bootc update"
 "write completion marker" = "date --iso-8601 > ~/.config/do-maintenance.txt"
 # "Python Environment" = "~/dev/.env/bin/pip install -i https://pypi.python.org/simple -U --upgrade-strategy eager jupyter"
