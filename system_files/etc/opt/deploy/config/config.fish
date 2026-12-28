@@ -1,18 +1,9 @@
 fish_add_path --global --path ~/.local/share/flatpak/exports/bin/
 fish_add_path --global --path /var/lib/flatpak/exports/bin
-fish_add_path --global --path ~/.flutter/bin
 fish_add_path --global --path ~/.local/bin
-fish_add_path --global --path ~/.jdks/azul-23.0.1/bin
-fish_add_path --global --path ~/.local/lib/idea-IC-243.22562.218/bin
-fish_add_path --global --path ~/.local/lib/WebStorm-243.25659.40/bin
-fish_add_path --global --path ~/.local/lib/RustRover-2024.3.6/bin
-fish_add_path --global --path ~/.local/lib/JetBrains-Rider-2025.1.3/bin
-#fish_add_path --global --path --append ~/.local/lib/dotnet-sdk-6.0.428-linux-x64/
-fish_add_path --global --path ~/.dotnet/
 set --global --export ELECTRON_OZONE_PLATFORM_HINT "wayland"
 set --global --export GTK_USE_PORTAL "1"
 set --global --export EDITOR "nvim"
-set --global --export QT_LOGGING_RULES "kwin_*.debug=true"
 
 if status is-interactive
   eval (typst completions fish)
@@ -20,10 +11,6 @@ if status is-interactive
 
   if test "$PWD" = "/var/home/$USER"
     cd
-  end
-
-  if [ -z "$(tty | grep 'tty')" ]
-    eval (starship init fish)
   end
 
   function fish_user_key_bindings
@@ -49,7 +36,6 @@ if status is-interactive
   end
 
   function fish_greeting
-	  #curl --max-time=1 --silent --show-error https://nontrinsic.linerly.xyz/api/v1/nonsense/random | jq '. | "\(.nonsense)\n\u001b[38;2;190;190;190m\u001b[3mnonsense id \(.uuid)\u001b[0m"' --raw-output
     nonsense
 
     if ffmpeg -hide_banner -encoders 2>/dev/null | grep --quiet --ignore-case ' av2\|libaom-av2\|libavm'
@@ -93,17 +79,12 @@ if status is-interactive
   bind --mode insert \el forward-char
 
   alias c="cargo"
-  alias cp="cp -i --reflink=auto"
-  alias encrypt="gpg -c --cipher-algo AES256"
-  alias format="wl-paste | prettier --parser html | wl-copy"
+  alias cp="cp --interactive --verbose --reflink=auto"
   alias grep="grep --color=auto"
-  alias hs="hunspell"
   alias ip="ip --color=auto"
   alias less="less -R"
-  alias ln="ln -i"
-  alias mv="mv -i"
-  alias nvide="neovide"
-  alias rc="rustc"
+  alias ln="ln --interactive"
+  alias mv="mv --interactive --verbose"
   alias rm="rm -I"
   alias unzstd="unzstd --rm"
   alias zstd="zstd --rm"
@@ -118,7 +99,6 @@ if status is-interactive
   end
   abbr --add !! --position anywhere --function __last_history_item
   abbr --add --position command unfuck-esp32 "sudo groupadd --system plugdev && sudo usermod -aG plugdev niko"
-  abbr --add trans 'echo -ne "\xF0\x9F\x8F\xB3\xEF\xB8\x8F\xE2\x80\x8D\xE2\x9A\xA7" | wl-copy'
   abbr --add --set-cursor --position command av1 systemd-inhibit ffmpeg -i % -c:v libsvtav1 -preset 0 -crf 47
 
   if test -z "$container"

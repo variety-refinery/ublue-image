@@ -1,0 +1,11 @@
+[Unit]
+Description=mounts /dev/disk/by-uuid/35723fe4-f287-41ca-a1f1-ff4c19417308 -> /home/external. only for tower.
+
+[Mount]
+What=/dev/disk/by-uuid/35723fe4-f287-41ca-a1f1-ff4c19417308
+Where=/home/external
+Type=btrfs
+Options=rw,compress=zstd:1
+
+[Install]
+WantedBy=multi-user.target
