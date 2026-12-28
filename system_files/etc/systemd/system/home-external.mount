@@ -1,9 +1,16 @@
 [Unit]
-Description=mounts /dev/disk/by-uuid/35723fe4-f287-41ca-a1f1-ff4c19417308 -> /home/external. only for tower.
+Description=mounts /dev/disk/by-uuid/35723fe4-f287-41ca-a1f1-ff4c19417308 -> /var/home/external. only for tower.
 
 [Mount]
 What=/dev/disk/by-uuid/35723fe4-f287-41ca-a1f1-ff4c19417308
-Where=/home/external
+
+# important! this must be /var/home and not just /home because /home is just a symlink to /var/home,
+# since root is completely read-only on fedora atomic (except for /etc and /var)
+#
+# see https://docs.fedoraproject.org/en-US/atomic-desktops/technical-information/ (as of 2026-12-27)
+# for more information
+Where=/var/home/external
+
 Type=btrfs
 Options=rw,compress=zstd:1
 
