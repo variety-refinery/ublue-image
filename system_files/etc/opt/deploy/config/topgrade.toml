@@ -93,10 +93,10 @@ cleanup = true
 [commands]
 "list flatpaks" = "flatpak --user list '--columns=name:f,application:f' > ~/Documents/flatpaks.txt"
 
-"create backup" = "/opt/make-backup.fish 0"
-"prune backup" = "/opt/make-backup.fish 1"
-"compact backup" = "/opt/make-backup.fish 2"
-"verify backup" = "/opt/make-backup.fish 3"
+"create backup" = "/etc/opt/make-backup.fish 0"
+"prune backup" = "/etc/opt/make-backup.fish 1"
+"compact backup" = "/etc/opt/make-backup.fish 2"
+"verify backup" = "/etc/opt/make-backup.fish 3"
 
 "write completion marker" = "date --iso-8601 > ~/.config/do-maintenance.txt"
 # "Python Environment" = "~/dev/.env/bin/pip install -i https://pypi.python.org/simple -U --upgrade-strategy eager jupyter"
