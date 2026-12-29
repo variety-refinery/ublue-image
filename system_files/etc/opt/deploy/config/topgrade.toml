@@ -15,16 +15,16 @@
 sudo_command = "sudo"
 
 # Disable specific steps - same options as the command line flag
-disable = ["system", "pnpm", "dotnet", "pip3", "tailscale"]
+disable = ["pnpm", "dotnet", "pip3", "tailscale"]
 
 # Ignore failures for these steps
 # ignore_failures = ["powershell"]
 
 # List of remote machines with Topgrade installed on them
-# remote_topgrades = ["toothless", "pi", "parnas"]
+remote_topgrades = ["tower"]
 
 # Path to Topgrade executable on remote machines
-# remote_topgrade_path = ".cargo/bin/topgrade"
+remote_topgrade_path = ".cargo/bin/topgrade"
 
 # Arguments to pass to SSH when upgrading remote systems
 # ssh_arguments = "-o ConnectTimeout=2"
@@ -32,17 +32,17 @@ disable = ["system", "pnpm", "dotnet", "pip3", "tailscale"]
 # Arguments to pass tmux when pulling Repositories
 # tmux_arguments = "-S /var/tmux.sock"
 
-# Do not set the terminal title (default: true)
-# set_title = true
+# Do set the terminal title (default: true)
+set_title = true
 
 # Display the time in step titles (default: true)
-# display_time = true
+display_time = true
 
 # Don't ask for confirmations (no default value)
 # assume_yes = true
 
 # Do not ask to retry failed steps (default: false)
-#1no_retry = false
+# no_retry = false
 
 # Run inside tmux (default: false)
 run_in_tmux = true
@@ -54,7 +54,7 @@ run_in_tmux = true
 tmux_session_mode = "attach_if_not_in_session"
 
 # Cleanup temporary or old files (default: false)
-# cleanup = true
+cleanup = true
 
 # Send a notification for every step (default: false)
 # notify_each_step = false
@@ -93,17 +93,11 @@ tmux_session_mode = "attach_if_not_in_session"
 [commands]
 "list flatpaks" = "flatpak --user list '--columns=name:f,application:f' > ~/Documents/flatpaks.txt"
 
-"create local backup" = "/opt/make-backup.fish 0"
-"prune local backup" = "/opt/make-backup.fish 1"
-"compact local backup" = "/opt/make-backup.fish 2"
-"verify local backup" = "/opt/make-backup.fish 3"
+"create backup" = "/opt/make-backup.fish 0"
+"prune backup" = "/opt/make-backup.fish 1"
+"compact backup" = "/opt/make-backup.fish 2"
+"verify backup" = "/opt/make-backup.fish 3"
 
-"create server backup" = "/opt/make-backup.fish 4"
-"prune server backup" = "/opt/make-backup.fish 5"
-"compact server backup" = "/opt/make-backup.fish 6"
-"verify server backup" = "/opt/make-backup.fish 7"
-
-"update system" = "sudo bootc update"
 "write completion marker" = "date --iso-8601 > ~/.config/do-maintenance.txt"
 # "Python Environment" = "~/dev/.env/bin/pip install -i https://pypi.python.org/simple -U --upgrade-strategy eager jupyter"
 # "Custom command using interactive shell (unix)" = "-i vim_upgrade"
@@ -194,7 +188,7 @@ tmux_session_mode = "attach_if_not_in_session"
 # For Fedora/CentOS/RHEL Atomic variants, if `bootc` is available and this configuration entry is set to true, use
 # it to do the update - Will also supercede rpm-ostree if enabled
 # (default: false)
-# bootc = false
+bootc = true
 
 # nix_arguments = "--flake"
 
