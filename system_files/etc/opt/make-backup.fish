@@ -18,16 +18,16 @@ if test "$(hostname)" = "worldmachine"
 else
 	switch $argv[1]
 		case 0
-			sudo borg --progress --iec create --list --stats --exclude=/home/external /home/external/server::tower-(date --iso-8601=seconds) /home
+			sudo borg --progress --iec create --list --stats --exclude=/var/home/external /var/home/external/server::tower-(date --iso-8601=seconds) /var/home
 			or exit 1
 		case 1
-			borg --progress --iec prune /home/external/server --list --keep-within=14d --keep-weekly=4 --keep-monthly=6 --keep-yearly=2
+			borg --progress --iec prune /var/home/external/server --list --keep-within=14d --keep-weekly=4 --keep-monthly=6 --keep-yearly=2
 			or exit 1
 		case 2
-			borg --progress --iec compact /home/external/server
+			borg --progress --iec compact /var/home/external/server
 			or exit 1
 		case 3
-			borg --progress --iec check --verify-data /home/external/server
+			borg --progress --iec check --verify-data /var/home/external/server
 			or exit 1
 	end
 end

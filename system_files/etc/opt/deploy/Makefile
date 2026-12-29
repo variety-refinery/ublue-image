@@ -10,7 +10,7 @@ INSTALL_CONFIG = install -D --mode 400 --owner=niko --group=niko
 XDG_OPEN = /usr/bin/xdg-open
 FLATPAK_INSTALL = flatpak --user install --assumeyes
 
-CARGO_APPS = $(CARGO_BIN)/gifski $(CARGO_BIN)/harper-ls $(CARGO_BIN)/tldr $(CARGO_BIN)/topgrade $(CARGO_BIN)/typst
+CARGO_APPS = $(CARGO_BIN)/gifski $(CARGO_BIN)/harper-ls $(CARGO_BIN)/tldr $(CARGO_BIN)/topgrade $(CARGO_BIN)/typst $(CARGO_BIN)/starship
 NIKO_CORPORATION_PROPRIETARY_RUST_SHIT = $(CARGO_BIN)/heartbeat $(CARGO_BIN)/nonsense $(LOCAL_BIN)/fans $(CARGO_BIN)/stopmpd
 NIKO_CORPORATION_SCRIPTS = $(LOCAL_BIN)/do-maintenance $(LOCAL_BIN)/mpd-60 $(LOCAL_BIN)/mpd-70 $(LOCAL_BIN)/mpd-80 $(LOCAL_BIN)/mpd-pause $(LOCAL_BIN)/start-xmrig
 MISC_UTILS = $(LOCAL_BIN)/jpegqs $(LOCAL_BIN)/xmrig/xmrig
@@ -36,6 +36,9 @@ $(CARGO_BIN)/topgrade: $(CARGO)
 
 $(CARGO_BIN)/typst: $(CARGO)
 	cargo install --locked typst-cli
+
+$(CARGO_BIN)/starship: $(CARGO)
+	cargo install starship
 
 $(LOCAL_BIN)/do-maintenance: niko-corporation-scripts/do-maintenance
 	$(INSTALL_BINARY) niko-corporation-scripts/do-maintenance ~/.local/bin/do-maintenance
