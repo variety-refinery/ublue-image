@@ -21,7 +21,8 @@ disable = ["pnpm", "dotnet", "pip3", "tailscale"]
 # ignore_failures = ["powershell"]
 
 # List of remote machines with Topgrade installed on them
-remote_topgrades = ["tower"]
+# it no worky?
+# remote_topgrades = ["tower"]
 
 # Path to Topgrade executable on remote machines
 remote_topgrade_path = ".cargo/bin/topgrade"
@@ -57,7 +58,7 @@ tmux_session_mode = "attach_if_not_in_session"
 cleanup = true
 
 # Send a notification for every step (default: false)
-# notify_each_step = false
+notify_each_step = true
 
 # Skip sending a notification at the end of a run (default: false)
 # skip_notify = true

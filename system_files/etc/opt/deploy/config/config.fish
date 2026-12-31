@@ -4,6 +4,7 @@ fish_add_path --global --path ~/.local/bin
 set --global --export ELECTRON_OZONE_PLATFORM_HINT "wayland"
 set --global --export GTK_USE_PORTAL "1"
 set --global --export EDITOR "nvim"
+set --global --export MANPAGER "bat --plain --language=man"
 
 if status is-interactive
   eval (typst completions fish)
@@ -64,7 +65,7 @@ if status is-interactive
   end
 
   function get-time-in
-    node -p "(new Intl.DateTimeFormat(\"en-GB\", {timeZone: \"$argv[1]\", timeStyle: \"full\", dateStyle: \"full\"})).format(new Date())"
+    node --print "(new Intl.DateTimeFormat(\"en-GB\", {timeZone: \"$argv[1]\", timeStyle: \"full\", dateStyle: \"full\"})).format(new Date())"
   end
 
   set fish_cursor_default block blink
@@ -92,16 +93,15 @@ if status is-interactive
   alias zstd="zstd --rm"
 
   abbr --add --position=command borg "borg --progress --iec"
-  abbr --add --position=command sen "tailscale set --exit-node"
-  abbr --add --position=command tstat "tailscale status"
-  abbr --add --position=command mkcert "openssl req -x509 -newkey rsa:4096 -keyout private.pem -out certificate.pem -sha256 -days 365 -nodes"
 
   function __last_history_item
     echo $history[1]
   end
-  abbr --add !! --position anywhere --function __last_history_item
-  abbr --add --position command unfuck-esp32 "sudo groupadd --system plugdev && sudo usermod -aG plugdev niko"
-  abbr --add --set-cursor --position command av1 systemd-inhibit ffmpeg -i % -c:v libsvtav1 -preset 0 -crf 47
+  abbr --add !! --position=anywhere --function __last_history_item
+
+  abbr --add --set-cursor --position=command av1 systemd-inhibit ffmpeg -i % -c:v libsvtav1 -preset 0 -crf 47
+  abbr --add --position=anywhere --help '--help | bat --plain --language=help'
+  abbr --add --position=anywhere -h '-h | bat --plain --language=help'
 
   if test -z "$container"
     alias tree="eza --tree --all"
