@@ -100,8 +100,8 @@ if status is-interactive
   abbr --add !! --position=anywhere --function __last_history_item
 
   abbr --add --set-cursor --position=command av1 systemd-inhibit ffmpeg -i % -c:v libsvtav1 -preset 0 -crf 47
-  abbr --add --position=anywhere --help '--help | bat --plain --language=help'
-  abbr --add --position=anywhere -h '-h | bat --plain --language=help'
+  abbr --add --position=anywhere -- --help '--help | bat --plain --language=help'
+  abbr --add --position=anywhere -- -h '-h | bat --plain --language=help'
 
   if test -z "$container"
     alias tree="eza --tree --all"
