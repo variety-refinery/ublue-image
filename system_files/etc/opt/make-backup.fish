@@ -3,7 +3,7 @@
 if test "$(hostname)" = "worldmachine"
 	switch $argv[1]
 		case 0
-			borg --progress --iec create --list --stats --exclude-from=/etc/opt/exclude.txt external@tower:backups/Backups::worldmachine-(date --iso-8601=seconds) /home/niko
+			borg --progress --iec create --list --stats --exclude-from=/etc/opt/exclude.txt external@tower:backups/Backups::worldmachine-(date --iso-8601=seconds) /var/home/niko
 			or exit 1
 		case 1
 			borg --progress --iec prune external@tower:backups/Backups --list --keep-within=14d --keep-weekly=4 --keep-monthly=6 --keep-yearly=2
